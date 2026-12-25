@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>happy Birthday Khushii</title>
+  <title>Happy Birthday My Love Khushii</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap"
     rel="stylesheet">
@@ -24,45 +24,90 @@
         <div class="cake" id="cake">
           <div class="plate"></div>
           <div class="tier t1"><span>Khushi ♥</span></div>
-          <div class="tier t2"><span>Happy Birthday</span></div>
+          <div class="tier t2"><span>Happy Birthday My Love</span></div>
           <div class="candle"></div>
           <div class="flame" id="flame"></div>
         </div>
       </div>
       <button id="blow">👉 Click here to blow the candle</button>
       <button id="cut" hidden>Cut the cake</button>
-      <nav id="menu" hidden>
-        <p>Follow our love map, one stop at a time.</p>
-        <div class="map">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M12 82 C20 82 29 59 37 59 S55 36 63 36 S80 15 88 15" />
-          </svg>
-          <button class="s1" data-go="memories">📸 Click here to visit Our memories</button>
-          <button class="s2" data-go="wishes">🌠 Click here to know My wishes</button>
-          <button class="s3" data-go="reasons">💞 click here to know Why I love you?</button>
-          <button class="s4" data-go="letter">💌 Click here for My letter</button>
-        </div>
-      </nav>
     </section>
 
     <section id="memories">
       <h2>Our memories</h2>
-      <div class="grid" id="grid"></div><button data-go="home">Back to the map</button>
+      <div class="grid" id="grid"></div><button data-go="home">Back to home</button>
     </section>
     <section id="wishes">
       <h2>My wishes for you</h2>
-      <div id="list"></div><button data-go="home">Back to the map</button>
+      <div id="list"></div><button data-go="home">Back to home</button>
     </section>
     <section id="reasons">
       <h2>Why I love you</h2>
       <p id="reason" aria-live="polite">Tap the button, my love.</p><button id="next">Tell me one</button><br><button
-        data-go="home">Back to the map</button>
+        data-go="home">Back to home</button>
     </section>
     <section id="letter">
       <h2>A letter for you</h2>
-      <div class="letter" id="text"></div><br><button data-go="home">Back to the map</button>
+      <div class="letter" id="text"></div><br><button data-go="home">Back to home</button>
     </section>
   </main>
+
+  <nav id="menu" class="hanging-menu" aria-label="Celebration menu" hidden>
+    <div class="hang-rail" aria-hidden="true"></div>
+    <div class="hang-row">
+      <div class="hang-item h1">
+        <span class="hang-cord" aria-hidden="true"></span>
+        <button class="hang-btn" data-go="memories">
+          <span class="hang-ring" aria-hidden="true"></span>
+          <span class="hang-icon" aria-hidden="true">📸</span>
+          <span class="hang-label">Our memories</span>
+          <span class="hang-tassel" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="hang-item h2">
+        <span class="hang-cord" aria-hidden="true"></span>
+        <button class="hang-btn" data-go="wishes">
+          <span class="hang-ring" aria-hidden="true"></span>
+          <span class="hang-icon" aria-hidden="true">🌠</span>
+          <span class="hang-label">My wishes</span>
+          <span class="hang-tassel" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="hang-item h3">
+        <span class="hang-cord" aria-hidden="true"></span>
+        <button class="hang-btn" data-go="reasons">
+          <span class="hang-ring" aria-hidden="true"></span>
+          <span class="hang-icon" aria-hidden="true">💞</span>
+          <span class="hang-label">Why I love you?</span>
+          <span class="hang-tassel" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="hang-item h4">
+        <span class="hang-cord" aria-hidden="true"></span>
+        <button class="hang-btn" data-go="letter">
+          <span class="hang-ring" aria-hidden="true"></span>
+          <span class="hang-icon" aria-hidden="true">💌</span>
+          <span class="hang-label">My letter</span>
+          <span class="hang-tassel" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="hang-hint" aria-hidden="true">
+      <span class="hang-arrow">👆</span>
+      <span>Click any button to pull &amp; open</span>
+    </div>
+  </nav>
+
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-valance"></div>
+    <div class="curtain-title">
+      <span class="curtain-act" id="curtain-act">✦ Opening ✦</span>
+      <span class="curtain-icon" id="curtain-icon"></span>
+      <span class="curtain-name" id="curtain-name"></span>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

@@ -37,9 +37,9 @@ const $ = id => document.getElementById(id);
 const herPhoto = new Image();
 herPhoto.onload = () => { $("her").textContent = ""; $("her").style.backgroundImage = 'url("photos/background.jpeg")'; };
 herPhoto.src = "photos/background.jpeg";
-$("title").setAttribute("aria-label", `Happy Birthday, ${HER_NAME}`);
+$("title").setAttribute("aria-label", `Happy Birthday My Love, ${HER_NAME}`);
 let n = 0;
-`Happy Birthday ${HER_NAME} ♥`.split(" ").forEach(word => {
+`Happy Birthday My Love ${HER_NAME} ♥`.split(" ").forEach(word => {
   const w = document.createElement("span");
   w.className = "word";
   w.setAttribute("aria-hidden", "true");
@@ -92,9 +92,57 @@ function petals(n) {
     document.body.append(p);
   }
 }
+const SCENES = {
+  home: { icon: "🎂", label: `Happy Birthday ${HER_NAME}`, act: "✦ Returning Home ✦" },
+  memories: { icon: "📸", label: "Our memories", act: "✦ Act I • Now Playing ✦" },
+  wishes: { icon: "🌠", label: "My wishes", act: "✦ Act II • Now Playing ✦" },
+  reasons: { icon: "💞", label: "Why I love you?", act: "✦ Act III • Now Playing ✦" },
+  letter: { icon: "💌", label: "My letter", act: "✦ Act IV • Now Playing ✦" }
+};
+let switching = false;
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.go));
-  scrollTo(0, 0); petals(12);
+  const target = b.dataset.go;
+  if (switching) return;
+  switching = true;
+
+  const hangItem = b.closest(".hang-item");
+  if (hangItem) {
+    $("menu").classList.add("used");
+    hangItem.classList.remove("pulled");
+    void hangItem.offsetWidth;
+    hangItem.classList.add("pulled");
+  }
+
+  const scene = SCENES[target] || SCENES.home;
+  const curtain = $("curtain");
+  $("curtain-act").textContent = scene.act;
+  $("curtain-icon").textContent = scene.icon;
+  $("curtain-name").textContent = scene.label;
+  curtain.classList.remove("opening");
+  void curtain.offsetWidth;
+  curtain.classList.add("closing");
+
+  setTimeout(() => {
+    const vid = document.querySelector(".memory-video");
+    if (vid && target !== "memories") vid.pause();
+    document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === target));
+    document.querySelectorAll(".hang-item").forEach(el => {
+      el.classList.toggle("current", !!el.querySelector(`[data-go="${target}"]`));
+    });
+    scrollTo(0, 0);
+  }, 720);
+
+  setTimeout(() => {
+    curtain.classList.remove("closing");
+    curtain.classList.add("opening");
+    petals(18);
+  }, 1300);
+
+  setTimeout(() => {
+    curtain.classList.remove("opening");
+    if (hangItem) hangItem.classList.remove("pulled");
+    switching = false;
+  }, 2300);
 });
 $("blow").onclick = $("flame").onclick = () => {
   if ($("cake").classList.contains("out")) return;
@@ -147,6 +195,9 @@ $("cut").onclick = () => {
   setTimeout(() => {
     document.querySelector(".float").hidden = true;
     $("menu").hidden = false;
+    requestAnimationFrame(() => $("menu").classList.add("open"));
+    setTimeout(() => $("menu").classList.add("settled"), 1500);
+    $("prompt").textContent = "Hooray! Click any hanging button on the right to open it ✨";
   }, 6500);
 };
 function burst() {
