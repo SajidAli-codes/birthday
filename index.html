@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>happy Birthday Khushii</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="bg" id="bg" aria-hidden="true"><i class="glow"></i>
+    <div id="her">♥</div>
+  </div>
+  <main>
+    <section id="home" class="on">
+      <h1 id="title"></h1>
+      <p id="prompt" aria-live="polite">Make a wish, then blow out your candle.</p>
+      <div class="float">
+        <div class="cake" id="cake">
+          <div class="plate"></div>
+          <div class="tier t1"><span>Khushi ♥</span></div>
+          <div class="tier t2"><span>Happy Birthday</span></div>
+          <div class="candle"></div>
+          <div class="flame" id="flame"></div>
+        </div>
+      </div>
+      <button id="blow">👉 Click here to blow the candle</button>
+      <button id="cut" hidden>Cut the cake</button>
+      <nav id="menu" hidden>
+        <p>Follow our love map, one stop at a time.</p>
+        <div class="map">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M28 12 C90 12 90 37 72 37 S10 45 28 63 S60 88 72 88" />
+          </svg>
+          <button class="s1" data-go="memories">📸 Click here to visit Our memories</button>
+          <button class="s2" data-go="wishes">🌠 Click here to know My wishes</button>
+          <button class="s3" data-go="reasons">💞 click here to know Why I love you?</button>
+          <button class="s4" data-go="letter">💌 Click here for My letter</button>
+        </div>
+      </nav>
+    </section>
+
+    <section id="memories">
+      <h2>Our memories</h2>
+      <div class="grid" id="grid"></div><button data-go="home">Back to the map</button>
+    </section>
+    <section id="wishes">
+      <h2>My wishes for you</h2>
+      <div id="list"></div><button data-go="home">Back to the map</button>
+    </section>
+    <section id="reasons">
+      <h2>Why I love you</h2>
+      <p id="reason" aria-live="polite">Tap the button, my love.</p><button id="next">Tell me one</button><br><button
+        data-go="home">Back to the map</button>
+    </section>
+    <section id="letter">
+      <h2>A letter for you</h2>
+      <div class="letter" id="text"></div><br><button data-go="home">Back to the map</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
