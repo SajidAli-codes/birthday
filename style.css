@@ -485,11 +485,17 @@ figure:nth-child(even) {
     font-size: 3rem
 }
 
+#grid figure:first-child .photo {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: #2a0f24
+}
+
 .memory-video {
     display: block;
     width: 100%;
     aspect-ratio: 1;
-    object-fit: cover;
+    object-fit: contain;
     background: #2a0f24;
     border: 0
 }
@@ -643,12 +649,12 @@ figcaption {
 
 .map {
     position: relative;
-    height: 430px;
-    max-width: 520px;
-    margin: 20px auto;
-    border: 2px dashed var(--gold);
-    border-radius: 30px 60px 35px 55px;
-    background: #2a0f2488
+    width: min(92vw, 1180px);
+    height: 360px;
+    margin: 40px 0 0 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: none
 }
 
 .map svg {
@@ -659,7 +665,8 @@ figcaption {
     fill: none;
     stroke: var(--gold);
     stroke-width: 3;
-    stroke-dasharray: 8 8
+    stroke-dasharray: 8 8;
+    filter: drop-shadow(0 2px 6px #000b)
 }
 
 .map path {
@@ -677,29 +684,68 @@ figcaption {
     position: absolute;
     transform: translate(-50%, -50%);
     margin: 0;
-    padding: 12px 16px;
+    padding: 12px 18px;
     white-space: nowrap;
-    background: var(--plum)
+    background: #4a1b3de6;
+    box-shadow: 0 8px 20px #0008
 }
 
 .s1 {
-    left: 28%;
-    top: 12%
+    left: 12%;
+    top: 82%
 }
 
 .s2 {
-    left: 72%;
-    top: 37%
+    left: 37%;
+    top: 59%
 }
 
 .s3 {
-    left: 28%;
-    top: 63%
+    left: 63%;
+    top: 36%
 }
 
 .s4 {
-    left: 72%;
-    top: 88%
+    left: 88%;
+    top: 15%
+}
+
+@media (max-width: 720px) {
+    .map {
+        width: 100%;
+        height: auto;
+        margin: 24px auto 0;
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: center
+    }
+
+    .map svg {
+        display: none
+    }
+
+    .map button {
+        position: static;
+        transform: none
+    }
+
+    .map .s1 {
+        align-self: flex-start
+    }
+
+    .map .s2 {
+        margin-left: -18%
+    }
+
+    .map .s3 {
+        margin-left: 18%
+    }
+
+    .map .s4 {
+        align-self: flex-end
+    }
 }
 
 h1 {
